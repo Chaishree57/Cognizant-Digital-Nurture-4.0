@@ -1,0 +1,19 @@
+<section>
+  <h1>{{ portalName }}</h1>
+  <p>Your one-stop portal to browse courses, manage enrollments, and track grades.</p>
+
+  <div class="stats-row">
+    <div class="stat"><strong>{{ coursesAvailable }}</strong><span>Courses Available</span></div>
+    <div class="stat"><strong>{{ enrolledCount }}</strong><span>Enrolled</span></div>
+    <div class="stat"><strong>{{ gpa }}</strong><span>GPA</span></div>
+  </div>
+
+  <button [disabled]="!isPortalActive" (click)="onEnrollClick()">Enroll Now</button>
+  <p *ngIf="message">{{ message }}</p>
+
+  <div class="search-box">
+    <label for="search">Search courses:</label>
+    <input id="search" [(ngModel)]="searchTerm" placeholder="e.g. Angular" />
+    <p>Searching for: {{ searchTerm }}</p>
+  </div>
+</section>

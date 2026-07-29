@@ -1,0 +1,13 @@
+<section>
+  <h2>Student Profile</h2>
+  <p>Name: Aditi Rao</p>
+  <p>Email: aditi.rao@example.com</p>
+
+  <h3>Enrolled Courses</h3>
+  <ul *ngIf="enrolledCourses.length; else noneEnrolled">
+    <li *ngFor="let course of enrolledCourses">{{ course.name }} ({{ course.code }})</li>
+  </ul>
+  <ng-template #noneEnrolled>
+    <p>You have not enrolled in any courses yet.</p>
+  </ng-template>
+</section>

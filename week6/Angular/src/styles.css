@@ -1,0 +1,9 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background-color: #f4f6f8;
+  color: #2c3e50;
+}
+.ng-invalid.ng-touched { border-color: #e74c3c !important; }
+.ng-valid.ng-touched { border-color: #27ae60 !important; }

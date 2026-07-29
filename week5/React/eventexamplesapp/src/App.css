@@ -1,0 +1,21 @@
+body{
+
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f5f5f5;
+
+}
+
+button{
+
+    padding:10px 18px;
+    margin:5px;
+    cursor:pointer;
+
+}
+
+input{
+
+    padding:8px;
+    width:200px;
+
+}

@@ -1,0 +1,22 @@
+<section>
+  <h2>Course Listing</h2>
+
+  <div class="search-row">
+    <input [(ngModel)]="searchTerm" name="search" placeholder="Search courses..." (keyup.enter)="onSearch()" />
+    <button (click)="onSearch()">Search</button>
+  </div>
+
+  <p *ngIf="loading$ | async">Loading courses...</p>
+  <p *ngIf="error$ | async as error" class="error">{{ error }}</p>
+
+  <ng-container *ngIf="(courses$ | async) as courses; else noCourses">
+    <div *ngFor="let course of courses; let i = index; trackBy: trackByCourseId" (click)="goToDetail(course)">
+      <app-course-card [course]="course" (enrollRequested)="onEnroll($event)"></app-course-card>
+    </div>
+    <ng-template #noCourses>
+      <p>No courses available.</p>
+    </ng-template>
+  </ng-container>
+
+  <p *ngIf="selectedCourseId">Selected course ID: {{ selectedCourseId }}</p>
+</section>
